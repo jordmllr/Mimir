@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimir — The Quiet Tree</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#dce7f1;background:#0b1c2d;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 42%,#183854 0%,#10273d 38%,#0b1c2d 80%)}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:2px solid #a3c4dd;outline-offset:4px}header{height:88px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0f}.brand{font:700 25px Georgia,serif;letter-spacing:-1px}.brand i{font-style:normal;color:#82abc8}.caption{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#7895aa}.shell{min-height:calc(100vh - 88px);display:grid;grid-template-columns:240px 1fr}.sidebar{padding:57px 26px 40px 6vw;border-right:1px solid #ffffff0f}.sidebar .caption{margin-bottom:20px}.tree{display:grid;gap:4px}.tree button,.add{border:0;background:transparent;text-align:left;color:#9eb2c2;padding:10px 12px;border-radius:5px;font-size:13px}.tree button:hover,.tree button.active{background:#ffffff0b;color:#eff8ff}.tree .sub{padding-left:28px}.tree small{float:right;color:#7892a6}.add{margin-top:19px;color:#779bb5}.content{display:grid;place-items:center;padding:80px 8%}.card{width:min(100%,570px)}.overline{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#86a8bd}.meta{display:flex;justify-content:space-between;align-items:center}.meta span:last-child{font-size:12px;color:#809bad}h1{font:400 clamp(38px,5vw,62px)/1.14 Georgia,serif;letter-spacing:-.035em;margin:28px 0 20px;max-width:560px}.description{color:#8da7b9;font-size:14px;line-height:1.7}.rule{height:1px;background:#d9ecf522;margin:46px 0 30px}.answer{color:#c3d6e4;font:21px/1.6 Georgia,serif;margin:0 0 28px}.actions{display:flex;gap:22px;align-items:center}.primary{border:1px solid #a4c7df70;background:#d8eefa14;border-radius:5px;padding:13px 17px;font-size:12px}.primary:hover{background:#d8eefa25}.text{border:0;background:none;color:#94afc0;font-size:12px}.foot{position:absolute;bottom:28px;right:6%;color:#638099;font-size:11px}@media(max-width:650px){header{height:70px}.shell{display:block}.sidebar{padding:25px 6%;border-right:0;border-bottom:1px solid #ffffff0f}.tree{display:flex;flex-wrap:wrap}.tree .sub{padding-left:12px}.tree small{display:none}.sidebar .caption{margin-bottom:9px}.add{margin:3px 0}.content{padding:75px 7% 110px}.foot{position:static;padding:0 7% 25px}}@media(prefers-reduced-motion:no-preference){.card{animation:appear .6s both}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header><div class="brand">mimir<i>.</i></div><div class="caption">01 / The quiet tree</div></header>
+<div class="shell">
+  <aside class="sidebar"><div class="caption">Your decks</div><div class="tree">
+    <button class="active" data-name="All ideas">All ideas <small>5</small></button>
+    <button data-name="Philosophy">▾ &nbsp; Philosophy <small>3</small></button>
+    <button class="sub" data-name="Epistemology">Epistemology <small>2</small></button>
+    <button class="sub" data-name="Ethics">Ethics <small>1</small></button>
+    <button data-name="Biology">▸ &nbsp; Biology <small>2</small></button>
+  </div><button class="add" type="button" data-demo>+ &nbsp; New deck</button></aside>
+  <main class="content"><section class="card"><div class="meta"><span class="overline" id="deck">All ideas</span><span>5 ready</span></div>
+    <h1>What makes a belief justified?</h1><p class="description">Take a moment. Recall what you know before revealing the answer.</p>
+    <div class="rule"></div><p class="answer" hidden>Good reasons or evidence that support holding the belief.</p>
+    <div class="actions"><button class="primary" id="reveal">Reveal answer &nbsp; ↗</button><button class="text" data-demo>+ Add an idea</button></div>
+  </section></main>
+</div><div class="foot">A quiet place to return to what matters.</div>
+<script>
+document.querySelectorAll('.tree button').forEach(button=>button.addEventListener('click',()=>{document.querySelector('.tree .active').classList.remove('active');button.classList.add('active');document.querySelector('#deck').textContent=button.dataset.name}));
+document.querySelector('#reveal').addEventListener('click',function(){const answer=document.querySelector('.answer');answer.hidden=!answer.hidden;this.textContent=answer.hidden?'Reveal answer ↗':'Hide answer ↑'});
+document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>alert('Layout preview: creation would open here.')));
+</script>
+</body>
+</html>

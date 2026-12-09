@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mimir — Business analysis</title>
+<style>
+:root{--bg:#0b1c2d;--ink:#dce8f1;--mute:#8aa4b7;--line:#ffffff1c;--acc:#8fc3e6;--warm:#e3b27a;font-family:system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 70% 0%,#1b3d57 0%,#10283d 38%,#0a1b2b 85%) fixed;line-height:1.55}
+main{width:min(100% - 40px,880px);margin:0 auto;padding:64px 0 110px}
+.brand{font:700 24px Georgia,serif;letter-spacing:-1px}.brand i{font-style:normal;color:#82adc9}
+h1{font:400 clamp(36px,6vw,56px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:34px 0 14px}
+h2{font:400 28px/1.2 Georgia,serif;letter-spacing:-.02em;margin:0 0 8px}
+h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:30px 0 10px;font-weight:600}
+section{padding:58px 0 0;margin-top:58px;border-top:1px solid var(--line)}
+.num{font-size:11px;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.lead{color:var(--mute);font-size:15px;max-width:640px;margin:0}
+.so{margin:6px 0 24px;color:#c7dcea;font-size:16px;max-width:680px}
+.so b{color:var(--acc);font-weight:600}
+ul{margin:8px 0;padding-left:20px;color:#bcd0de;font-size:14px}li{margin:5px 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:18px;background:#ffffff06}
+.card h4{margin:0 0 6px;font-size:13px;color:var(--acc);letter-spacing:.05em}
+.card p{margin:0;font-size:13px;color:#b5cadb}
+.card.warn h4{color:var(--warm)}
+svg{display:block;width:100%;height:auto;margin:18px 0}
+svg text{fill:#cfe1ee;font-family:system-ui,sans-serif;font-size:13px}
+svg .b{font-weight:600;font-size:14px;fill:#eaf5fc}svg .s{font-size:11.5px;fill:#8aa4b7}svg .a{fill:var(--acc)}
+svg .box{fill:#ffffff08;stroke:#8fb4cc66;stroke-width:1.2}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0}
+th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;font-weight:600}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.dots{letter-spacing:2px;color:var(--acc);white-space:nowrap}.dots span{color:#ffffff28}
+.split{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:34px;align-items:center}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.callout{border-left:2px solid var(--warm);padding:4px 0 4px 16px;margin:24px 0;color:#d9c3a6;font-size:14px}
+.callout b{color:var(--warm)}
+@media(max-width:720px){.cards,.split{grid-template-columns:1fr}.split{gap:6px}svg text{font-size:15px}svg .s{font-size:13px}th,td{padding:8px 4px;font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+
+<div class="brand">mimir<i>.</i></div>
+<h1>Business analysis</h1>
+<p class="lead">Who it's for, what the product is, what it could earn, and what could go wrong. Numbers are benchmarks plus stated assumptions, not forecasts.</p>
+
+<div class="cards">
+  <div class="card"><h4>VERDICT</h4><p>Build <b>review</b> as the product and creation as the on-ramp. A curated starter library must make the first round immediate.</p></div>
+  <div class="card"><h4>REALISTIC PRIZE</h4><p>A good solo outcome is <b>~1,000–2,000 paying users</b>, about $3.7–7.3k/mo take-home. Beyond 5,000 needs real marketing.</p></div>
+  <div class="card warn"><h4>BIGGEST RISK</h4><p>The daily ritual needs content, and <b>user-made cards are effort</b>. Solve the empty-deck problem with a strong starter library and fast adaptation to personal goals.</p></div>
+</div>
+
+<!-- 1 -->
+<section>
+  <div class="num">01 · Core story</div>
+  <h2>One loop, not two stories</h2>
+  <p class="so">Creation and review are one loop. <b>Review is the habit.</b> Creation must take seconds.</p>
+  <svg viewBox="0 0 780 235" role="img" aria-label="Loop: capture, transform, daily round, retain, with a return arrow">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fb4cc"/></marker></defs>
+    <rect class="box" x="10" y="25" width="175" height="100" rx="8"/><rect class="box" x="205" y="25" width="175" height="100" rx="8"/>
+    <rect class="box" x="400" y="25" width="175" height="100" rx="8" style="fill:#8fc3e61c;stroke:#8fc3e6"/><rect class="box" x="595" y="25" width="175" height="100" rx="8"/>
+    <g text-anchor="middle">
+      <text class="b" x="97" y="55">1 · Capture</text><text class="s" x="97" y="78">Say what you want</text><text class="s" x="97" y="95">to keep. ~10 seconds.</text>
+      <text class="b" x="292" y="55">2 · Transform</text><text class="s" x="292" y="78">AI turns that intent</text><text class="s" x="292" y="95">into a targeted exercise</text>
+      <text class="b" x="487" y="55">3 · Daily round</text><text class="s" x="487" y="78">~10 items, 10s each</text><text class="s" x="487" y="95">auto-graded + timed</text>
+      <text class="b" x="682" y="55">4 · Retain</text><text class="s" x="682" y="78">Spacing adapts to</text><text class="s" x="682" y="95">accuracy and speed</text>
+      <text class="s" x="390" y="222">misses and slow answers return sooner · your pool level rises</text>
+    </g>
+    <path d="M185 75H203M380 75H398M575 75H593" stroke="#8fb4cc" stroke-width="1.5" marker-end="url(#ar)"/>
+    <path d="M682 125V195H97V128" fill="none" stroke="#8fb4cc88" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+  </svg>
+  <ul>
+    <li><b>Why it beats Anki:</b> no self-grading. The app judges right/wrong and measures speed itself.</li>
+    <li><b>Design rule:</b> prefer exercise types with a checkable answer (choice, cloze, ordering, labelling, numeric). Free-text needs AI grading, which users won't fully trust.</li>
+    <li><b>Metric that matters:</b> rounds completed per week. Cards created is vanity.</li>
+  </ul>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="num">02 · Your three directions</div>
+  <h2>A ladder, not a menu</h2>
+  <p class="so">They stack. Build the bottom layer first; each higher layer mostly feeds it.</p>
+  <svg viewBox="0 0 780 235" role="img" aria-label="Pyramid of three layers: engine, input, wrapper">
+    <g text-anchor="middle">
+      <rect class="box" x="220" y="20" width="280" height="54" rx="6"/><text class="b" x="360" y="52">3 · Learning paths + portfolio</text>
+      <rect class="box" x="170" y="86" width="380" height="54" rx="6"/><text class="b" x="360" y="118">2 · Source → chunks → exercises</text>
+      <rect class="box" x="120" y="152" width="480" height="54" rx="6" style="fill:#8fc3e61c;stroke:#8fc3e6"/><text class="b" x="360" y="184">1 · Create → exercise → review</text>
+    </g>
+    <g class="s"><text x="615" y="52">Wrapper. Premium layer, later.</text><text x="565" y="118">Input. Fills the deck for you.</text><text x="615" y="184">Engine. The daily habit lives here.</text></g>
+    <g class="s" text-anchor="end"><text x="200" y="52">3rd</text><text x="150" y="118">2nd</text><text x="100" y="184">1st</text></g>
+  </svg>
+  <table>
+    <tr><th>Direction</th><th>Daily habit</th><th>Build cost</th><th>Distinct</th><th>Solo-fit</th></tr>
+    <tr><td>1 · Streamlined cards</td><td class="dots">●●●●<span>●</span></td><td class="dots">●●<span>●●●</span></td><td class="dots">●●●<span>●●</span></td><td class="dots">●●●●●</td></tr>
+    <tr><td>2 · Incremental reading</td><td class="dots">●●●<span>●●</span></td><td class="dots">●●●●<span>●</span></td><td class="dots">●●●●<span>●</span></td><td class="dots">●●●<span>●●</span></td></tr>
+    <tr><td>3 · Full learning app</td><td class="dots">●●<span>●●●</span></td><td class="dots">●●●●●</td><td class="dots">●●●●<span>●</span></td><td class="dots">●●<span>●●●</span></td></tr>
+  </table>
+  <p class="note">Ratings are my judgment. Build cost: more dots = more work. #3 is really three businesses (curriculum, coaching, portfolio) and has no daily loop of its own.</p>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="num">03 · The daily ritual</div>
+  <h2>Borrow the shape of Wordle</h2>
+  <p class="so">Habit comes from <b>a small, finite, shareable round</b>. Not from a bigger library.</p>
+  <div class="split">
+    <svg viewBox="0 0 340 215" role="img" aria-label="Mock result card with ten squares, score, speed and streak">
+      <rect x="2" y="2" width="336" height="211" rx="10" fill="#122e45" stroke="#8fb4cc66"/>
+      <text class="b" x="24" y="38" style="font-family:Georgia,serif;font-size:17px">mimir.</text><text class="s" x="316" y="36" text-anchor="end">day 23</text>
+      <g stroke="#8fc3e6" stroke-width="1.5">
+        <rect x="24" y="58" width="22" height="22" rx="4" fill="#8fc3e6"/><rect x="52" y="58" width="22" height="22" rx="4" fill="#8fc3e6"/><rect x="80" y="58" width="22" height="22" rx="4" fill="#8fc3e6"/>
+        <rect x="108" y="58" width="22" height="22" rx="4" fill="none"/><rect x="136" y="58" width="22" height="22" rx="4" fill="#8fc3e6"/><rect x="164" y="58" width="22" height="22" rx="4" fill="#8fc3e6"/>
+        <rect x="192" y="58" width="22" height="22" rx="4" fill="none" stroke-dasharray="3 3"/><rect x="220" y="58" width="22" height="22" rx="4" fill="#8fc3e6"/><rect x="248" y="58" width="22" height="22" rx="4" fill="#8fc3e6"/><rect x="276" y="58" width="22" height="22" rx="4" fill="#8fc3e6"/>
+      </g>
+      <text class="b" x="24" y="122" style="font-size:26px;font-family:Georgia,serif">8 / 10</text><text class="s" x="24" y="142">avg 3.4s · 0.6s faster than last week</text>
+      <text class="a" x="24" y="180" style="font-size:13px">▲ streak 23</text><text class="s" x="316" y="180" text-anchor="end">pool 61% full</text>
+      <text class="s" x="24" y="200" style="font-size:10.5px">■ right   □ wrong   ◌ timed out</text>
+    </svg>
+    <ul>
+      <li><b>Finite:</b> ~2 minutes, then "done for today." A finish line feels better than an endless feed.</li>
+      <li><b>One number to beat:</b> speed. Latency tracking is your unique reward signal, showing "you answer faster than 3 weeks ago" as proof of learning.</li>
+      <li><b>Shareable:</b> a result card that spoils nothing and invites friends.</li>
+      <li><b>The pool:</b> a visible level that rises with retained knowledge, tied to Mimir's well. It's more rewarding than a points score.</li>
+    </ul>
+  </div>
+  <p class="callout"><b>Strategic tension:</b> Wordle works because the puzzle is handed to you. Mimir cannot ask every new user to build the board before playing. The first round should work immediately from a starter pack; personal creation then turns a demonstrated habit into the user's own curriculum.</p>
+  <h3>Starter library</h3>
+  <ul>
+    <li><b>Give each new user a finished first session.</b> Offer a small, high-quality library that can be tried before signing in or describing a goal.</li>
+    <li><b>Curate before scaling.</b> Begin with a few polished packs in domains that yield clear, checkable contrasts. Pack quality is onboarding quality.</li>
+    <li><b>Make every pack adaptable.</b> A user can add or remove cards, generate adjacent material, and use the pack as a prompt for a personal learning goal.</li>
+    <li><b>Measure activation honestly.</b> Track time to first completed round, starter-pack completion, and the share of users who keep or remix a pack—not merely cards generated.</li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section>
+  <div class="num">04 · Content strategy</div>
+  <h2>Seed the habit with topics that are built for distinction</h2>
+  <p class="so">The best starter domains have <b>bounded facts, clear visual or structural cues, natural confusions, and answers that can be checked.</b> They demonstrate rich exercise design without requiring the user to supply a curriculum first.</p>
+  <table>
+    <tr><th>Domain</th><th>Strong exercise</th><th>Why it works</th><th>Editorial caution</th></tr>
+    <tr><td><b>Birds</b></td><td>Image → name; song → species; compare silhouette, bill, habitat, or range.</td><td>Large visual variety with useful families of near-neighbours.</td><td>Use licensed assets and make geography and season explicit.</td></tr>
+    <tr><td><b>Mushrooms</b></td><td>Feature spotting, spore-print or habitat cues, match species within a controlled pack.</td><td>Rich contrasts reward noticing several attributes rather than one label.</td><td>Treat as study only—not edibility or field identification advice. Avoid high-stakes claims.</td></tr>
+    <tr><td><b>Plants</b></td><td>Leaf → plant, identify family, choose flower anatomy, or distinguish similar herbs and trees.</td><td>Visual morphology and taxonomy create many small, reusable concept sets.</td><td>Define region and growth stage; photographs alone can be ambiguous.</td></tr>
+    <tr><td><b>Basic recipes</b></td><td>Complete a method, order steps, choose the missing ingredient, or recover a core ratio.</td><td>Sequences and proportions become checkable without flattening the topic into trivia.</td><td>State technique conventions and allow reasonable variation.</td></tr>
+    <tr><td><b>Cocktail ratio builds</b></td><td>Ratio → drink; swap a base spirit or modifier; distinguish related families.</td><td>Compact templates create excellent comparisons: sour, old fashioned, martini, highball.</td><td>Use volume and units consistently; avoid overclaiming one "correct" historical recipe.</td></tr>
+  </table>
+  <p class="note">Other good candidates: flags and map forms, musical intervals, chess motifs, typography, wine grapes, anatomy, architecture, language particles, and software failure modes. Poorer candidates are open-ended judgement, disputed interpretation, and facts whose answer format is naturally long or subjective.</p>
+
+  <h3>50 starter-pack brainstorms, ranked by likely market appeal</h3>
+  <p class="note">An indicative ordering, not search-volume research. It weighs audience size, immediate emotional appeal, social or professional usefulness, whether the topic can produce checkable exercises, and how well a compact pack stands on its own. The UDC tags are broad topical classifications for discovery and grouping, not fully specified cataloguing strings. The top ideas are launch candidates; lower-ranked ideas may still become excellent paid niches.</p>
+  <table>
+    <tr><th class="n">#</th><th>Starter pack</th><th>UDC</th><th>Immediate hook</th></tr>
+    <tr><td class="n">1</td><td><b>Spanish essentials</b></td><td><code>811.134.2</code></td><td>Huge learning audience; useful in travel, work, and daily life.</td></tr>
+    <tr><td class="n">2</td><td><b>Flags of the world</b></td><td><code>929.9</code></td><td>Instantly visual, playful, and easy to share or compete over.</td></tr>
+    <tr><td class="n">3</td><td><b>Backyard birds</b></td><td><code>598.2</code></td><td>Accessible daily hobby with strong visual and auditory contrasts.</td></tr>
+    <tr><td class="n">4</td><td><b>Cocktail ratios and builds</b></td><td><code>663.8</code></td><td>Social, aspirational, practical, and structured around a few templates.</td></tr>
+    <tr><td class="n">5</td><td><b>World capitals</b></td><td><code>911.3</code></td><td>Classic general-knowledge topic with broad adult and family appeal.</td></tr>
+    <tr><td class="n">6</td><td><b>Common houseplants</b></td><td><code>635.9</code></td><td>Popular, visual, and tied to identification and care decisions.</td></tr>
+    <tr><td class="n">7</td><td><b>Cooking ratios and methods</b></td><td><code>641.5</code></td><td>Immediately useful; transforms recipes into transferable technique.</td></tr>
+    <tr><td class="n">8</td><td><b>Beginner guitar chords</b></td><td><code>787.6</code></td><td>Large hobby audience and strong recognition-to-performance bridge.</td></tr>
+    <tr><td class="n">9</td><td><b>U.S. states and capitals</b></td><td><code>917.3</code></td><td>Large regional audience, classroom familiarity, and easy checkpoints.</td></tr>
+    <tr><td class="n">10</td><td><b>Human anatomy essentials</b></td><td><code>611</code></td><td>Useful to students, fitness learners, patients, and the merely curious.</td></tr>
+    <tr><td class="n">11</td><td><b>Wine styles and grapes</b></td><td><code>663.2</code></td><td>Strong identity, travel, and social appeal with natural contrast sets.</td></tr>
+    <tr><td class="n">12</td><td><b>Coffee styles and extraction</b></td><td><code>663.93</code></td><td>Passionate consumer niche; ratios and cause-effect pairs are checkable.</td></tr>
+    <tr><td class="n">13</td><td><b>Dog breeds</b></td><td><code>636.7</code></td><td>Highly visual and emotionally engaging, especially for casual users.</td></tr>
+    <tr><td class="n">14</td><td><b>Basic first-aid decisions</b></td><td><code>614.8</code></td><td>High perceived usefulness and clear sequence recognition, if carefully reviewed.</td></tr>
+    <tr><td class="n">15</td><td><b>Chess patterns and tactics</b></td><td><code>794.1</code></td><td>Large hobby base; short visual puzzles naturally fit timed review.</td></tr>
+    <tr><td class="n">16</td><td><b>French essentials</b></td><td><code>811.133.1</code></td><td>Strong travel and cultural demand with clear starter vocabulary.</td></tr>
+    <tr><td class="n">17</td><td><b>Common trees and leaves</b></td><td><code>582.16</code></td><td>Turns ordinary walks into identification practice.</td></tr>
+    <tr><td class="n">18</td><td><b>World landmarks</b></td><td><code>904</code></td><td>Visual, travel-oriented, and friendly to a broad casual audience.</td></tr>
+    <tr><td class="n">19</td><td><b>Music theory essentials</b></td><td><code>78.01</code></td><td>Intervals, scales, and chord quality support rich contrast exercises.</td></tr>
+    <tr><td class="n">20</td><td><b>Road signs and driving symbols</b></td><td><code>656.1</code></td><td>Practical relevance and an intrinsically checkable visual format.</td></tr>
+    <tr><td class="n">21</td><td><b>Japanese essentials</b></td><td><code>811.521</code></td><td>Passionate learner audience; kana and recognition exercises fit well.</td></tr>
+    <tr><td class="n">22</td><td><b>Common wildflowers</b></td><td><code>582.13</code></td><td>Seasonal, localizable, and visually satisfying to identify.</td></tr>
+    <tr><td class="n">23</td><td><b>Classic art recognition</b></td><td><code>7.01</code></td><td>Recognizable visual assets and an established culture-learning audience.</td></tr>
+    <tr><td class="n">24</td><td><b>Beer styles</b></td><td><code>663.4</code></td><td>Social hobby with useful comparisons in malt, hops, strength, and origin.</td></tr>
+    <tr><td class="n">25</td><td><b>Cloud types and weather signs</b></td><td><code>551.5</code></td><td>Everyday observation with a compact visual taxonomy.</td></tr>
+    <tr><td class="n">26</td><td><b>Periodic table foundations</b></td><td><code>546</code></td><td>Large student audience and many symbol, family, and property contrasts.</td></tr>
+    <tr><td class="n">27</td><td><b>Common constellations</b></td><td><code>524.3</code></td><td>Romantic and location-based appeal; strong image-to-pattern exercises.</td></tr>
+    <tr><td class="n">28</td><td><b>English grammar traps</b></td><td><code>811.111</code></td><td>Broad professional utility around confusable forms and usage.</td></tr>
+    <tr><td class="n">29</td><td><b>Basic finance concepts</b></td><td><code>336</code></td><td>Large practical need around interest, risk, fees, and account types.</td></tr>
+    <tr><td class="n">30</td><td><b>Beginner piano intervals</b></td><td><code>786.2</code></td><td>Visual and auditory recognition with clear progression.</td></tr>
+    <tr><td class="n">31</td><td><b>Photography exposure triangle</b></td><td><code>77.021</code></td><td>Popular creative hobby with strong cause-and-effect exercises.</td></tr>
+    <tr><td class="n">32</td><td><b>Yoga pose families</b></td><td><code>613.7046</code></td><td>Large wellness audience; names, cues, and variations can contrast.</td></tr>
+    <tr><td class="n">33</td><td><b>Italian food vocabulary</b></td><td><code>811.131.1</code></td><td>Combines travel, food, and language into an immediately rewarding pack.</td></tr>
+    <tr><td class="n">34</td><td><b>World religions: core terms</b></td><td><code>2</code></td><td>Broad cultural literacy with bounded vocabulary and comparison exercises.</td></tr>
+    <tr><td class="n">35</td><td><b>Garden vegetables and herbs</b></td><td><code>635</code></td><td>Practical, seasonal, and appealing to a growing home-gardening audience.</td></tr>
+    <tr><td class="n">36</td><td><b>Architectural styles</b></td><td><code>72.03</code></td><td>Visual city-walk application and natural near-neighbour distinctions.</td></tr>
+    <tr><td class="n">37</td><td><b>Common mushroom groups</b></td><td><code>582.28</code></td><td>Distinctive hobby with strong features, provided no edibility claim is implied.</td></tr>
+    <tr><td class="n">38</td><td><b>Negotiation concepts</b></td><td><code>658.45</code></td><td>Professional and interpersonal usefulness through scenario recognition.</td></tr>
+    <tr><td class="n">39</td><td><b>Design principles and type anatomy</b></td><td><code>655.24</code></td><td>Professional creative audience with visual before-and-after contrasts.</td></tr>
+    <tr><td class="n">40</td><td><b>HTML and CSS essentials</b></td><td><code>004.438</code></td><td>Large career-learning audience and directly checkable syntax or outcomes.</td></tr>
+    <tr><td class="n">41</td><td><b>Python syntax patterns</b></td><td><code>004.438</code></td><td>Strong learner market; best when framed as reading and predicting code.</td></tr>
+    <tr><td class="n">42</td><td><b>Cognitive-bias recognition</b></td><td><code>159.97</code></td><td>Curiosity and workplace relevance; scenarios teach contrast between biases.</td></tr>
+    <tr><td class="n">43</td><td><b>Poetry devices</b></td><td><code>82.01</code></td><td>Useful student audience with compact name-to-example matching.</td></tr>
+    <tr><td class="n">44</td><td><b>Historical periods and styles</b></td><td><code>902.03</code></td><td>General-cultural appeal, especially when anchored in images and dates.</td></tr>
+    <tr><td class="n">45</td><td><b>Logic fallacies</b></td><td><code>16</code></td><td>Popular critical-thinking topic with short, testable argument snippets.</td></tr>
+    <tr><td class="n">46</td><td><b>Medical abbreviations</b></td><td><code>61:003.62</code></td><td>Focused professional value, but narrower and in need of expert review.</td></tr>
+    <tr><td class="n">47</td><td><b>U.S. constitutional basics</b></td><td><code>342.4(73)</code></td><td>Civic and exam appeal; strongest as a bounded rights-and-structure pack.</td></tr>
+    <tr><td class="n">48</td><td><b>Knots by use</b></td><td><code>623.88</code></td><td>Practical outdoors niche with memorable visual and sequence comparisons.</td></tr>
+    <tr><td class="n">49</td><td><b>Minerals and gemstones</b></td><td><code>549</code></td><td>Visual collector appeal, though identification from images can be ambiguous.</td></tr>
+    <tr><td class="n">50</td><td><b>Map projection families</b></td><td><code>528.9</code></td><td>Excellent contrast-based learning, but specialist appeal and higher abstraction.</td></tr>
+  </table>
+  <p class="callout"><b>Launch portfolio:</b> Do not begin with fifty packs. Build one flagship in each activation lane—language, visual recognition, practical skill, culture, and curiosity—then duplicate only the formats with strong completion and retention. A plausible first five are Spanish essentials, backyard birds, flags, cooking methods, and cocktail ratios.</p>
+
+  <h3>Semantic interleaving</h3>
+  <p class="so">Randomize less. <b>Interleave conceptual siblings.</b> A round should place related-but-not-identical items near one another so the learner must form and test a contrast, not merely repeat a label.</p>
+  <div class="cards">
+    <div class="card"><h4>BUILD A CONTRAST SET</h4><p>For a due card about a chaffinch, prefer another finch's silhouette or song over an unrelated bird selected only because it is due.</p></div>
+    <div class="card"><h4>VARY THE QUESTION</h4><p>Keep the concept family stable while changing the task: identify, compare, exclude, order, or choose the defining feature.</p></div>
+    <div class="card"><h4>RESPECT SPACING</h4><p>Never pull an entire cluster just for variety. Prioritize due cards, then use one or two nearby concepts from the deck to sharpen the distinction.</p></div>
+  </div>
+  <ul>
+    <li><b>Suggested scheduler rule:</b> start with a card that is due, find its semantic neighbours, and fill a small portion of the round with siblings the learner is likely to confuse.</li>
+    <li><b>Guardrail:</b> semantic neighbours should share a meaningful decision boundary while still being answer-distinct. Do not create disguised duplicates or repeat the same fact in several forms in one round.</li>
+    <li><b>Why it matters:</b> the method teaches concept formation—"what makes this a Negroni-family drink?"—rather than isolated recall of a prompt–answer pair.</li>
+    <li><b>Possible moat:</b> user packs become a curated graph of confusions, relationships, accuracy, and response time. Later AI generation can target the boundary around a learned concept instead of producing generic cards.</li>
+  </ul>
+</section>
+
+<!-- 5 -->
+<section>
+  <div class="num">05 · Market position</div>
+  <h2>The white space is "your topic, game-grade exercises"</h2>
+  <p class="so">Duolingo has rich exercises on fixed curricula. Anki has total freedom with plain cards. <b>Nobody owns both.</b></p>
+  <svg viewBox="0 0 700 395" role="img" aria-label="Positioning map of topic freedom versus exercise richness">
+    <path d="M60 30V350H680" fill="none" stroke="#8fb4cc66"/>
+    <text class="s" x="680" y="375" text-anchor="end">topic freedom → anything you choose</text><text class="s" x="60" y="375">fixed curriculum</text>
+    <text class="s" transform="translate(22 350) rotate(-90)">plain recall</text><text class="s" transform="translate(22 30) rotate(-90)" text-anchor="end">rich exercises</text>
+    <ellipse cx="565" cy="88" rx="118" ry="56" fill="#8fc3e60f" stroke="#8fc3e688" stroke-dasharray="5 5"/><text class="s" x="565" y="152" text-anchor="middle">open space</text>
+    <g fill="#9db8c9"><circle cx="120" cy="72" r="6"/><circle cx="610" cy="335" r="6"/><circle cx="520" cy="300" r="6"/><circle cx="430" cy="322" r="6"/><circle cx="560" cy="262" r="6"/><circle cx="615" cy="195" r="6"/><circle cx="130" cy="178" r="6"/></g>
+    <circle cx="565" cy="82" r="11" fill="#8fc3e6"/><circle cx="565" cy="82" r="19" fill="none" stroke="#8fc3e6" opacity=".4"/>
+    <g><text class="b" x="565" y="58" text-anchor="middle">Mimir</text>
+      <text x="132" y="76">Duolingo</text><text x="598" y="339" text-anchor="end">Anki</text><text x="520" y="287" text-anchor="middle">Quizlet</text><text x="430" y="344" text-anchor="middle">Brainscape</text>
+      <text x="560" y="249" text-anchor="middle">RemNote</text><text x="603" y="199" text-anchor="end">AI chat tutors</text><text x="142" y="182">Online courses</text></g>
+  </svg>
+  <p class="note">Illustrative positioning by my judgment, not measured. Quizlet, RemNote, and Anki plugins are adding AI, so "AI-made cards" alone is not a moat.</p>
+  <h3>Target customer</h3>
+  <ul>
+    <li><b>Start with adults.</b> Teens bring consent rules and weak willingness to pay. Add a parent plan later.</li>
+    <li><b>Narrow the beachhead:</b> self-directed learners who already know spaced repetition and are tired of making cards (Anki refugees). They are reachable in a handful of communities and need no education about the method.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="num">06 · Money</div>
+  <h2>What the benchmarks imply</h2>
+  <p class="so">Typical paid conversion is <b>~2% of installs</b>. Duolingo's 9.2% is a ceiling, not a plan.</p>
+  <svg viewBox="0 0 780 215" role="img" aria-label="Funnel from 1000 installs to about 6 paying after a year">
+    <g text-anchor="middle">
+      <rect class="box" x="70" y="10" width="640" height="38" rx="5"/><text x="390" y="34">1,000 installs</text>
+      <rect class="box" x="130" y="58" width="520" height="38" rx="5"/><text x="390" y="82">~60 start a trial (5–7%)</text>
+      <rect class="box" x="190" y="106" width="400" height="38" rx="5"/><text x="390" y="130">~20 pay · 2% median (N. America 2.6%)</text>
+      <rect class="box" x="250" y="154" width="280" height="38" rx="5" style="fill:#8fc3e61c;stroke:#8fc3e6"/><text x="390" y="178">~6 still paying at 12 months</text>
+    </g>
+  </svg>
+  <ul>
+    <li>Annual-plan year-one retention: median 28% (typical range 20–40%).</li>
+    <li>A hard paywall converted ~5× better than freemium (10.7% vs 2.1%) with similar retention. Freemium pays off only when free users bring word of mouth.</li>
+    <li>Price anchors: Quizlet ~$36/yr, Anki iOS $25 once, Brainscape ~$96/yr, RemNote ~$96/yr. A $60/yr plan is credible.</li>
+  </ul>
+
+  <h3>Take-home by number of paying subscribers</h3>
+  <svg viewBox="0 0 780 215" role="img" aria-label="Bar chart of estimated annual take-home by subscriber count">
+    <g>
+      <text x="0" y="34">500</text><rect x="70" y="18" width="24" height="22" rx="3" fill="#8fc3e6"/><text class="s" x="104" y="34">$22k / yr · $1.8k / mo</text>
+      <text x="0" y="78">1,000</text><rect x="70" y="62" width="48" height="22" rx="3" fill="#8fc3e6"/><text class="s" x="128" y="78">$44k / yr · $3.7k / mo</text>
+      <text x="0" y="122">2,000</text><rect x="70" y="106" width="96" height="22" rx="3" fill="#8fc3e6"/><text class="s" x="176" y="122">$88k / yr · $7.3k / mo</text>
+      <text x="0" y="166">5,000</text><rect x="70" y="150" width="240" height="22" rx="3" fill="#8fc3e6"/><text class="s" x="320" y="166">$219k / yr · $18k / mo</text>
+      <text x="0" y="210">10,000</text><rect x="70" y="194" width="480" height="22" rx="3" fill="#8fc3e6"/><text class="s" x="560" y="210">$438k / yr · $36k / mo</text>
+    </g>
+  </svg>
+  <table>
+    <tr><th>Paying subscribers</th><th class="n">New payers / yr needed</th><th class="n">Installs / yr needed</th><th class="n">≈ per month</th></tr>
+    <tr><td>500</td><td class="n">350</td><td class="n">14,000</td><td class="n">1,200</td></tr>
+    <tr><td>1,000</td><td class="n">700</td><td class="n">28,000</td><td class="n">2,300</td></tr>
+    <tr><td>2,000</td><td class="n">1,400</td><td class="n">56,000</td><td class="n">4,700</td></tr>
+    <tr><td>5,000</td><td class="n">3,500</td><td class="n">140,000</td><td class="n">11,700</td></tr>
+    <tr><td>10,000</td><td class="n">7,000</td><td class="n">280,000</td><td class="n">23,000</td></tr>
+  </table>
+  <p class="note"><b>Assumptions:</b> $60/yr blended price; 27% off the top (15% store/payment fees + 12% AI and hosting); 30% annual renewal; 2.5% install-to-paid. Before tax and before paying yourself. Web-first (payment fees ~3% instead of 15–30%) would widen the margin.</p>
+  <p class="callout"><b>Honest range:</b> year one is plausibly 100–500 payers ($4–22k take-home). A good year three is 1–2k payers. Because ~70% of annual subscribers don't renew, you must keep acquiring users every year just to stay level.</p>
+</section>
+
+<!-- 7 -->
+<section>
+  <div class="num">07 · Risks</div>
+  <h2>What could sink it</h2>
+  <table>
+    <tr><th>Risk</th><th>Response</th></tr>
+    <tr><td><b>Empty-deck problem.</b> No cards, no ritual.</td><td>Ship curated starter packs that complete a first round immediately; offer fast remixing and personal generation, then source import (direction 2).</td></tr>
+    <tr><td><b>Commoditization.</b> Anki + AI, Quizlet, and ChatGPT can all make quizzes.</td><td>Compete on loop quality and your latency + correctness history, not on card generation.</td></tr>
+    <tr><td><b>Churn.</b> Most annual subscribers leave within a year.</td><td>Streaks, shareable results, the pool, and visible speed gains. Lead with annual plans.</td></tr>
+    <tr><td><b>AI quality and cost.</b> A wrong exercise breaks trust; usage scales cost.</td><td>Checkable answer formats, user preview before saving, caching, small models, per-user caps.</td></tr>
+    <tr><td><b>Solo ops.</b> Support, stores, billing.</td><td>Web-first PWA, one payment provider, minimal surface area.</td></tr>
+  </table>
+</section>
+
+<!-- 8 -->
+<section>
+  <div class="num">08 · Path</div>
+  <h2>Sequence with gates</h2>
+  <svg viewBox="0 0 780 190" role="img" aria-label="Roadmap: now, MVP, beta, paywall, expand">
+    <path d="M40 50H740" stroke="#8fb4cc66" stroke-width="2"/>
+    <g fill="#8fc3e6"><circle cx="60" cy="50" r="7"/><circle cx="220" cy="50" r="7"/><circle cx="390" cy="50" r="7"/><circle cx="560" cy="50" r="7"/><circle cx="720" cy="50" r="7"/></g>
+    <g class="b" text-anchor="middle"><text x="60" y="30">Now</text><text x="220" y="30">MVP</text><text x="390" y="30">Beta</text><text x="560" y="30">Paywall</text><text x="720" y="30">Expand</text></g>
+    <g class="s" text-anchor="middle">
+      <text x="60" y="80">Local prototype.</text><text x="60" y="97">Curate and use</text><text x="60" y="114">starter packs.</text>
+      <text x="220" y="80">Web + sync.</text><text x="220" y="97">Packs, daily round,</text><text x="220" y="114">result card.</text>
+      <text x="390" y="80">50–100 Anki</text><text x="390" y="97">users. Track</text><text x="390" y="114">week-4 retention.</text>
+      <text x="560" y="80">Test $60/yr vs.</text><text x="560" y="97">trial. Watch</text><text x="560" y="114">conversion.</text>
+      <text x="720" y="80">Source import,</text><text x="720" y="97">then paths,</text><text x="720" y="114">then portfolio.</text>
+    </g>
+    <text class="s" x="390" y="160" text-anchor="middle" style="fill:#e3b27a">Gate: at least 3 in 10 beta users still doing daily rounds at week 4, or fix the loop before building more.</text>
+  </svg>
+  <p class="note">The gate is my threshold, not an industry benchmark. Set yours before the beta starts.</p>
+</section>
+
+<section>
+  <div class="num">Sources</div>
+  <p class="note">RevenueCat, State of Subscription Apps 2026 (conversion, retention, paywall comparison). Duolingo FY2025 10-K (9.2% of MAU paying). Competitor prices from public comparison pages, 2025–26; verify before pricing. Scenario math and market positions are my own estimates.</p>
+</section>
+
+</main>
+</body>
+</html>
